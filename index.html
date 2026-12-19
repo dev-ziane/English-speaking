@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeakUp English</title>
+<meta name="claude:search" content="A website for learning English with short video lessons and weekly live classes. Students pick a level from A1 to B2, watch lessons and AI teacher videos with listen-and-repeat audio, take quizzes, try a placement test and see a live class timetable. Calm teal and warm paper colours with soft contrast, large friendly type and a text size button, like an online language school.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#1d2124);--ink:light-dark(#33302b,#e4dfd6);--soft:light-dark(#68635a,#a9a397);
+--pri:light-dark(#2f7470,#4f9e98);--prid:light-dark(#24605c,#8ccfc9);--acc:#f3c969;--tint:light-dark(#e2eeeb,#23302f);--card:light-dark(#fffdf9,#252a2e);--line:light-dark(#e3dccf,#353b40);--ok:light-dark(#2e7d4f,#7fd0a2);--bad:light-dark(#b8584c,#e8907f);--fs:16px}
+html{font-size:var(--fs)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.75 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--prid)}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12}
+h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.3rem;color:var(--prid);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{background:var(--acc);color:#33302b;border-radius:10px 10px 10px 2px;padding:0 8px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:12px;font-weight:500}
+nav a:hover{background:var(--tint)}nav a[aria-current]{background:var(--tint);color:var(--prid)}
+.fs{min-height:44px;min-width:44px;border:2px solid var(--line);background:transparent;color:inherit;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;padding:0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:14px;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--pri);color:#fff}
+.btn.sun{background:var(--acc);color:#33302b}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.opt:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.hero{background:var(--tint);color:var(--ink);padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero p{font-size:1.15rem;max-width:34em;color:var(--soft)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+section{padding:48px 0}
+.band{background:var(--card);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.band .card{background:var(--bg)}
+.lvl{display:inline-block;font-weight:700;background:var(--acc);color:#33302b;border-radius:8px;padding:2px 10px;font-size:14px}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;counter-reset:s}
+.steps div{border-top:4px solid var(--pri);padding-top:14px}
+.lessons{list-style:none;padding:0;margin:12px 0 0}
+.lessons li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.lessons a{flex:1;text-decoration:none;color:inherit;font-weight:500}
+.lessons a:hover{color:var(--prid)}
+.done{color:var(--ok);font-weight:700;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--pri)}
+.video{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#2b3134;position:relative;display:grid;place-items:center;color:#fff;text-align:center}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .play{width:76px;height:76px;border-radius:50%;background:var(--pri);display:grid;place-items:center;margin:0 auto 12px}
+.lesson{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.vocab{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.vocab li{background:var(--bg);border-radius:12px;padding:10px 14px}
+.vocab b{color:var(--prid)}
+.q{margin:18px 0}
+.q p{font-weight:500;margin:0 0 8px}
+label.opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer}
+label.opt.right{border-color:var(--ok)}
+label.opt.wrong{border-color:var(--bad)}
+label.opt:has(input:checked){background:var(--tint)}
+.result{font-weight:700;margin-top:12px;min-height:1.6em}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--soft);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--prid)}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--bad)}
+form{display:grid;gap:14px;max-width:560px}
+input,select,textarea{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;width:100%}
+label.f{display:grid;gap:6px;font-weight:500}
+.note{background:var(--acc);color:#33302b;border-radius:12px;padding:12px 16px;font-weight:500}
+footer{background:light-dark(#2f3a3d,#15181a);color:#e4dfd6;padding:32px 0;margin-top:40px}
+footer a{color:var(--acc)}
+.aiv .video{background:linear-gradient(160deg,#2f3a3d,#24605c)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.script{list-style:none;padding:0;margin:12px 0}
+.script li{padding:10px 12px;border-radius:12px;display:flex;gap:10px;align-items:flex-start}
+.script li.on{background:var(--tint)}
+.script button{flex:none}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cont{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.crumb{display:inline-block;margin-bottom:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home"><b>Hi!</b> SpeakUp English</a>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#ai">AI videos</a>
+    <a href="#live">Live classes</a>
+    <a href="#test">Level test</a>
+    <a href="#join">Join</a>
+  </nav>
+  <button class="fs" id="fsbtn" type="button" aria-label="Change text size" title="Change text size">A+</button>
+</div></header>
+
+<main id="app"><p class="wrap">Loading SpeakUp English…</p></main>
+
+<footer><div class="wrap">
+  <p><b>SpeakUp English</b> · Learn English with short video lessons and live classes.</p>
+  <p class="small">Contact: hello@speakup-english.example (replace with your real address)</p>
+</div></footer>
+
+<script>
+{
+/* ======== SETTINGS: edit these ======== */
+const SETTINGS = {
+  // Paste a Formspree (or similar) endpoint to receive sign ups, e.g. "https://formspree.io/f/abcd1234"
+  formEndpoint: "",
+};
+
+/* ======== COURSE CONTENT ======== */
+// video: a YouTube video id for each lesson. Replace with your own recorded lessons.
+const LEVELS = [
+ {id:"a1",name:"A1 Beginner",about:"Say hello, introduce yourself, numbers, daily routines.",lessons:[
+  {id:"a1-1",title:"Hello! Greetings and introductions",min:7,video:"",
+   notes:"Use <b>Hello / Hi</b> to greet people. Say your name with <b>I'm …</b> or <b>My name is …</b>. Ask with <b>What's your name?</b> When you meet someone new, say <b>Nice to meet you.</b>",
+   vocab:[["Hello / Hi","a greeting"],["Good morning","greeting before 12:00"],["Nice to meet you","said when you meet someone new"],["Goodbye / Bye","said when you leave"]],
+   quiz:[["You meet someone new. You say:",["Goodbye","Nice to meet you","Good night"],1],
+         ["Complete: \"___ name is Sara.\"",["My","I","Me"],0],
+         ["It is 9:00 in the morning. You say:",["Good evening","Good morning","Good night"],1]]},
+  {id:"a1-2",title:"Numbers 1 to 100",min:8,video:"",
+   notes:"Learn 1 to 10, then the teens (13 <b>thirteen</b> … 19 <b>nineteen</b>), then tens (20 <b>twenty</b>, 30 <b>thirty</b>…). Join tens and units with a hyphen: <b>twenty-five</b>.",
+   vocab:[["thirteen","13"],["thirty","30"],["forty-two","42"],["one hundred","100"]],
+   quiz:[["How do you write 15?",["fiveteen","fifteen","fifty"],1],
+         ["What is \"forty\"?",["14","40","4"],1],
+         ["How do you write 72?",["seventy-two","seven-two","seventeen-two"],0]]},
+  {id:"a1-3",title:"My day: present simple",min:9,video:"",
+   notes:"Use the present simple for routines: <b>I get up at 7.</b> With he / she / it add <b>-s</b>: <b>She works in a bank.</b> Questions use <b>do / does</b>: <b>Do you drink coffee?</b>",
+   vocab:[["get up","leave your bed"],["have breakfast","eat in the morning"],["go to work","travel to your job"],["go to bed","sleep at night"]],
+   quiz:[["Complete: \"He ___ to work by bus.\"",["go","goes","going"],1],
+         ["Choose the question:",["Do you like tea?","You like tea do?","Does you like tea?"],0],
+         ["Complete: \"I ___ up at 6 every day.\"",["gets","get","getting"],1]]}]},
+ {id:"a2",name:"A2 Elementary",about:"Talk about the past, shopping, directions, plans.",lessons:[
+  {id:"a2-1",title:"Yesterday: past simple",min:9,video:"",
+   notes:"Regular verbs add <b>-ed</b>: <b>work → worked</b>. Many common verbs are irregular: <b>go → went, see → saw, have → had</b>. Questions use <b>did</b>: <b>Did you go out?</b>",
+   vocab:[["went","past of go"],["bought","past of buy"],["ate","past of eat"],["yesterday","the day before today"]],
+   quiz:[["Past of \"go\":",["goed","went","gone"],1],
+         ["Complete: \"___ you see the film?\"",["Do","Did","Was"],1],
+         ["Complete: \"We ___ pizza last night.\"",["eat","ate","eaten"],1]]},
+  {id:"a2-2",title:"At the shop",min:8,video:"",
+   notes:"Ask the price with <b>How much is this?</b> or <b>How much are these?</b> Ask politely with <b>Can I have …?</b> or <b>I'd like …</b>.",
+   vocab:[["How much is it?","asking the price"],["I'd like …","polite way to ask for something"],["receipt","paper that shows what you paid"],["cash / card","ways to pay"]],
+   quiz:[["Polite way to ask:",["Give me water.","I'd like some water, please.","Water now."],1],
+         ["Complete: \"How much ___ these shoes?\"",["is","are","be"],1],
+         ["The paper after you pay is a:",["receipt","recipe","ticket"],0]]},
+  {id:"a2-3",title:"Asking for directions",min:7,video:"",
+   notes:"Ask: <b>Excuse me, where is the station?</b> Answer with <b>go straight on, turn left, turn right, it's next to / opposite …</b>.",
+   vocab:[["turn left","go to the left"],["go straight on","don't turn"],["opposite","on the other side"],["next to","beside"]],
+   quiz:[["Polite start to a question:",["Hey you!","Excuse me,","Listen,"],1],
+         ["\"Don't turn\" means:",["go straight on","turn right","go back"],0],
+         ["The bank is ___ the park (other side of the street).",["opposite","under","inside"],0]]}]},
+ {id:"b1",name:"B1 Intermediate",about:"Share opinions, tell stories, travel and work English.",lessons:[
+  {id:"b1-1",title:"Present perfect: experiences",min:10,video:"",
+   notes:"Use <b>have / has + past participle</b> for life experiences with no time given: <b>I have been to London.</b> Use <b>ever</b> in questions and <b>never</b> for negatives.",
+   vocab:[["Have you ever …?","question about life experience"],["been","past participle of be / go"],["never","not at any time"],["already","before now"]],
+   quiz:[["Complete: \"Have you ever ___ sushi?\"",["eat","ate","eaten"],2],
+         ["Complete: \"She ___ been to Paris twice.\"",["have","has","is"],1],
+         ["Which is correct?",["I have seen him yesterday.","I saw him yesterday.","I have saw him."],1]]},
+  {id:"b1-2",title:"Giving your opinion",min:8,video:"",
+   notes:"Start with <b>I think …, In my opinion …, I believe …</b>. Agree with <b>I agree / Exactly</b>. Disagree politely: <b>I see your point, but …</b>",
+   vocab:[["In my opinion","what I think"],["I see your point, but","polite disagreement"],["Exactly","strong agreement"],["It depends","the answer changes with the situation"]],
+   quiz:[["Polite disagreement:",["You are wrong.","I see your point, but …","No."],1],
+         ["Strong agreement:",["Exactly!","Maybe.","I doubt it."],0],
+         ["Complete: \"In my ___, it's a good idea.\"",["think","opinion","believe"],1]]}]},
+ {id:"b2",name:"B2 Upper-intermediate",about:"Speak fluently, debate, write emails and prepare for exams.",lessons:[
+  {id:"b2-1",title:"Conditionals: real and unreal",min:11,video:"",
+   notes:"First conditional, real future: <b>If it rains, I'll stay home.</b> Second conditional, imaginary: <b>If I had more time, I would travel.</b> Third conditional, past regret: <b>If I had studied, I would have passed.</b>",
+   vocab:[["would have","used in third conditional"],["unless","if not"],["provided that","only if"],["wish","want something unreal"]],
+   quiz:[["Complete: \"If I ___ rich, I would buy a boat.\"",["am","were","will be"],1],
+         ["\"Unless\" means:",["if not","because","although"],0],
+         ["Complete: \"If she had called, I ___ answered.\"",["would","would have","will have"],1]]},
+  {id:"b2-2",title:"Writing a formal email",min:9,video:"",
+   notes:"Open with <b>Dear Mr / Ms …</b>. State your reason: <b>I am writing to …</b>. Close with <b>I look forward to hearing from you</b> and <b>Kind regards</b>.",
+   vocab:[["I am writing to …","formal reason for writing"],["Please find attached","the file is with this email"],["I look forward to hearing from you","formal ending"],["Kind regards","formal sign off"]],
+   quiz:[["Formal opening:",["Hey John!","Dear Mr Smith,","Yo"],1],
+         ["Complete: \"I look forward to ___ from you.\"",["hear","hearing","heard"],1],
+         ["Formal sign off:",["Cheers","Kind regards","Later"],1]]}]}
+];
+
+// Weekly live classes (sample timetable, times in the student's own clock).
+// link: paste a Zoom or Google Meet link for each class.
+// AI teacher videos: short lessons made with an AI video tool (e.g. an AI avatar teacher).
+// video: YouTube id of the AI video once you generate it. script: what the AI teacher says (also used for listen-along voice).
+const AI_VIDEOS = [
+ {id:"ai-1",title:"Introduce yourself in 30 seconds",level:"A1",topic:"Speaking",min:1,video:"",file:"videos/introduce-yourself.mp4",
+  script:["Hi! I'm your AI English teacher.","Let's practise introducing yourself.","Say: Hello, my name is Anna.","Say: I'm from Morocco. I live in Rabat.","Say: I'm a student. Nice to meet you!"]},
+ {id:"ai-2",title:"The TH sound: think and this",level:"A1",topic:"Pronunciation",min:4,video:"",
+  script:["Put your tongue between your teeth.","Blow air softly for think, three, thank you.","Now add your voice for this, that, mother.","Repeat: I think this is three.","Great job. Practise it every day."]},
+ {id:"ai-3",title:"Ordering at a café",level:"A2",topic:"Everyday English",min:4,video:"",
+  script:["Hello, what can I get you?","Can I have a cappuccino, please?","Small or large?","Large, please. How much is it?","That's three pounds fifty. Here you go!"]},
+ {id:"ai-4",title:"Talking about last weekend",level:"A2",topic:"Grammar",min:5,video:"",
+  script:["What did you do last weekend?","I visited my grandparents on Saturday.","On Sunday I watched a film and cooked dinner.","Did you have a good time?","Yes, it was really relaxing."]},
+ {id:"ai-5",title:"Job interview: tell me about yourself",level:"B1",topic:"Work English",min:6,video:"",
+  script:["So, tell me about yourself.","I have three years of experience in customer service.","I'm good at solving problems and working in a team.","I'm looking for a role where I can grow.","Thank you. That's a great answer."]},
+ {id:"ai-6",title:"Phrasal verbs you hear every day",level:"B2",topic:"Vocabulary",min:5,video:"",
+  script:["Let's look at five common phrasal verbs.","Give up means stop trying.","Find out means discover information.","Put off means delay something.","Come up with means think of an idea."]}
+];
+
+const LIVE = [
+ {day:"Monday",time:"18:00",len:60,level:"A1",topic:"Introduce yourself",teacher:"Teacher 1",link:""},
+ {day:"Tuesday",time:"19:00",len:60,level:"A2",topic:"Talk about your weekend",teacher:"Teacher 1",link:""},
+ {day:"Wednesday",time:"18:00",len:60,level:"B1",topic:"Opinions: city or country life?",teacher:"Teacher 2",link:""},
+ {day:"Thursday",time:"19:00",len:60,level:"B2",topic:"Debate club",teacher:"Teacher 2",link:""},
+ {day:"Saturday",time:"11:00",len:45,level:"All",topic:"Free conversation café",teacher:"Teacher 1",link:""}
+];
+
+// Placement test: [question, options, correct index, level it checks]
+const TEST = [
+ ["\"___ are you from?\"",["What","Where","Who"],1,"a1"],
+ ["\"She ___ two brothers.\"",["have","has","is"],1,"a1"],
+ ["\"I ___ coffee every morning.\"",["drink","drinks","drinking"],0,"a1"],
+ ["\"Last year we ___ to Spain.\"",["go","went","gone"],1,"a2"],
+ ["\"This bag is ___ than that one.\"",["more cheap","cheaper","cheapest"],1,"a2"],
+ ["\"I'm ___ to visit my aunt tomorrow.\"",["going","go","went"],0,"a2"],
+ ["\"I have lived here ___ 2019.\"",["for","since","from"],1,"b1"],
+ ["\"If it rains, we ___ stay inside.\"",["would","will","did"],1,"b1"],
+ ["\"If I ___ you, I'd take the job.\"",["am","was being","were"],2,"b2"],
+ ["\"She denied ___ the money.\"",["to take","taking","take"],1,"b2"]
+];
+
+/* ======== STATE (saved in this browser) ======== */
+let done={};
+try{done=JSON.parse(localStorage.getItem("speakup-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("speakup-done",JSON.stringify(done))}catch(e){}};
+const allLessons=LEVELS.flatMap(l=>l.lessons.map(x=>({...x,level:l})));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app");
+const inSandbox=/claude|claudeusercontent/.test(location.hostname);
+
+/* ======== VIEWS ======== */
+const heroArt=`<svg viewBox="0 0 520 380" role="img" aria-label="A video lesson on a laptop with speech bubbles saying Hello and How are you">
+ <rect x="40" y="70" width="380" height="240" rx="22" fill="#2f3a3d"/>
+ <rect x="58" y="88" width="344" height="196" rx="12" fill="#fffdf9"/>
+ <circle cx="170" cy="175" r="44" fill="#f3c969"/><circle cx="170" cy="160" r="18" fill="#2f3a3d"/><path d="M138 205a32 26 0 0 1 64 0z" fill="#2f3a3d"/>
+ <rect x="236" y="130" width="140" height="14" rx="7" fill="#2f7470"/><rect x="236" y="156" width="110" height="10" rx="5" fill="#e3dccf"/><rect x="236" y="176" width="124" height="10" rx="5" fill="#e3dccf"/><rect x="236" y="196" width="90" height="10" rx="5" fill="#e3dccf"/>
+ <rect x="76" y="254" width="308" height="8" rx="4" fill="#e3dccf"/><rect x="76" y="254" width="170" height="8" rx="4" fill="#2f7470"/>
+ <rect x="10" y="310" width="440" height="20" rx="10" fill="#2f3a3d"/>
+ <g><rect x="300" y="12" width="170" height="72" rx="20" fill="#f3c969"/><path d="M330 84l-8 26 30-26z" fill="#f3c969"/><text x="385" y="58" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="30" fill="#2f3a3d">Hello!</text></g>
+ <g><rect x="330" y="220" width="180" height="64" rx="20" fill="#fff"/><path d="M450 284l14 24 2-24z" fill="#fff"/><text x="420" y="260" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="500" font-size="21" fill="#2f3a3d">How are you?</text></g>
+ <g><rect x="20" y="20" width="96" height="36" rx="18" fill="#fff"/><circle cx="42" cy="38" r="7" fill="#2f7470"/><text x="80" y="44" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="16" fill="#2f3a3d">LIVE</text></g>
+</svg>`;
+
+function home(){
+ const n=Object.keys(done).length;
+ return `<div class="hero"><div class="wrap">
+  <div><h1>Learn to speak English with videos and live classes</h1>
+  <p>Short video lessons you can watch any time, then weekly live classes with a teacher to practise speaking. From first words (A1) to confident conversations (B2).</p>
+  <div class="row"><a class="btn sun" href="#test">Find my level</a><a class="btn ghost" href="#courses">Browse lessons</a></div>
+  ${nextUp()}</div>
+  <div>${heroArt}</div></div></div>
+ <section><div class="wrap"><h2>How it works</h2><div class="steps">
+  <div><h3>1. Take the level test</h3><p class="muted">10 quick questions show where to start.</p></div>
+  <div><h3>2. Watch a short lesson</h3><p class="muted">5 to 10 minute videos with notes and key words.</p></div>
+  <div><h3>3. Check with a quiz</h3><p class="muted">3 questions after each lesson. Your progress is saved.</p></div>
+  <div><h3>4. Speak in a live class</h3><p class="muted">Small groups every week to use what you learned.</p></div>
+ </div></div></section>
+ <section class="band"><div class="wrap"><h2>Choose your level</h2><div class="grid">${LEVELS.map(levelCard).join("")}</div></div></section>
+ <section><div class="wrap"><h2>New: AI teacher videos</h2><p class="muted" style="max-width:42em">Quick lessons with an AI teacher. Listen line by line, slow it down, and repeat out loud.</p>
+ <div class="grid">${AI_VIDEOS.slice(0,3).map(aiCard).join("")}</div><p><a class="btn" href="#ai">See all AI videos</a></p></div></section>
+ <section class="band"><div class="wrap"><h2>This week's live classes</h2>${liveTable()}<p><a class="btn" href="#live">See all live classes</a></p></div></section>`;
+}
+function nextUp(){
+ const n=Object.keys(done).length; if(!n) return "";
+ const nx=allLessons.find(x=>!done[x.id]);
+ return `<div class="cont"><div><b>Welcome back!</b><br><span class="small muted">${n} of ${allLessons.length} lessons finished</span></div>
+  ${nx?`<a class="btn" href="#lesson-${nx.id}">Continue: ${nx.title}</a>`:`<span class="done">All lessons done!</span>`}</div>`;
+}
+function levelCard(l){
+ const c=l.lessons.filter(x=>done[x.id]).length,p=Math.round(c/l.lessons.length*100);
+ return `<div class="card"><span class="lvl">${l.id.toUpperCase()}</span><h3 style="margin-top:10px">${l.name}</h3><p class="muted">${l.about}</p>
+  <p class="small">${l.lessons.length} lessons · ${c} done</p><div class="bar"><i style="width:${p}%"></i></div>
+  <p><a href="#level-${l.id}">Start ${l.id.toUpperCase()}</a></p></div>`;
+}
+function courses(){
+ return `<section><div class="wrap"><h1>Courses</h1><p class="muted">Pick a level. Each lesson has a video, notes, key words and a short quiz.</p>
+  <div class="grid" style="margin-top:20px">${LEVELS.map(l=>`<div class="card" id="${l.id}"><span class="lvl">${l.id.toUpperCase()}</span><h3 style="margin-top:10px">${l.name}</h3><p class="muted">${l.about}</p>${lessonList(l)}</div>`).join("")}</div></div></section>`;
+}
+function lessonList(l){
+ return `<ul class="lessons">${l.lessons.map(x=>`<li><a href="#lesson-${x.id}">${x.title}</a><span class="small muted">${x.min} min</span>${done[x.id]?`<span class="done">Done ${done[x.id]}/3</span>`:""}</li>`).join("")}</ul>`;
+}
+function level(id){
+ const l=LEVELS.find(x=>x.id===id); if(!l) return courses();
+ return `<section><div class="wrap"><a class="crumb" href="#courses">All courses</a><h1>${l.name}</h1><p class="muted">${l.about}</p><div class="card" style="max-width:760px">${lessonList(l)}</div></div></section>`;
+}
+function videoBox(x,isAi){
+ if(x.file) return `<div class="video"><video src="${esc(x.file)}" controls preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#2b3134"></video></div>`;
+ if(x.video && !inSandbox) return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(x.video)}" title="${esc(x.title)}" allowfullscreen></iframe></div>`;
+ return `<div class="video"><div><div class="play"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>
+  <b>${x.title}</b><p class="small" style="opacity:.8;margin:6px 20px 0">${x.video?`<a style="color:#f3c969" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.video)}">Watch on YouTube</a>`:(isAi?"AI teacher video coming soon.":"Video coming soon. Add a YouTube id for this lesson in the course content.")}</p></div></div>`;
+}
+function lesson(id){
+ const i=allLessons.findIndex(x=>x.id===id); if(i<0) return courses();
+ const x=allLessons[i],next=allLessons[i+1];
+ return `<section><div class="wrap"><a class="crumb" href="#level-${x.level.id}">${x.level.name}</a>
+  <h1>${x.title}</h1><p class="muted">${x.level.name} · Lesson ${x.level.lessons.indexOf(x.level.lessons.find(l=>l.id===x.id))+1} of ${x.level.lessons.length} · ${x.min} minutes</p>
+  <div class="lesson"><div>${videoBox(x)}
+   <div class="card" style="margin-top:20px"><h3>Lesson notes</h3><p>${x.notes}</p></div></div>
+   <div><div class="card"><h3>Key words</h3><ul class="vocab">${x.vocab.map(v=>`<li><b>${v[0]}</b><br><span class="small muted">${v[1]}</span></li>`).join("")}</ul></div></div>
+  </div>
+  <div class="card" style="margin-top:20px;max-width:760px"><h2>Quick quiz</h2>
+   <form id="quiz">${x.quiz.map((q,k)=>`<div class="q"><p>${k+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${k}" value="${j}" required> ${o}</label>`).join("")}</div>`).join("")}
+   <button class="btn" type="submit">Check answers</button><div class="result" id="res" aria-live="polite"></div></form>
+   ${next?`<p><a href="#lesson-${next.id}">Next lesson: ${next.title}</a></p>`:`<p>You reached the last lesson. New lessons are added every week.</p>`}
+  </div></div></section>`;
+}
+let aiFilter="All";
+function aiCard(x){
+ return `<div class="card"><a href="#${x.id}" style="text-decoration:none;color:inherit"><div class="aiv">${videoBox(x,true)}</div>
+  <h3 style="margin-top:14px">${x.title}</h3></a><p class="small muted"><span class="lvl">${x.level}</span> ${x.topic} · ${x.min} min</p></div>`;
+}
+function ai(){
+ const lv=["All","A1","A2","B1","B2"],list=AI_VIDEOS.filter(x=>aiFilter==="All"||x.level===aiFilter);
+ return `<section><div class="wrap"><h1>AI teacher videos</h1>
+ <p class="muted" style="max-width:42em">Short lessons with an AI teacher. Watch, read along, then listen line by line and repeat out loud. Slow speed helps you hear every sound.</p>
+ <div class="chips" role="group" aria-label="Filter by level">${lv.map(l=>`<button class="chip" data-f="${l}" aria-pressed="${l===aiFilter}">${l==="All"?"All levels":l}</button>`).join("")}</div>
+ <div class="grid">${list.map(aiCard).join("")||'<p class="muted">No AI videos for this level yet.</p>'}</div>
+ <p class="small muted" style="margin-top:18px">Sample lessons. Videos are added as they are made with an AI video tool.</p></div></section>`;
+}
+function aiVideo(id){
+ const x=AI_VIDEOS.find(v=>v.id===id); if(!x) return ai();
+ const i=AI_VIDEOS.indexOf(x),nx=AI_VIDEOS[i+1];
+ return `<section><div class="wrap"><a class="crumb" href="#ai">All AI videos</a><h1>${x.title}</h1>
+ <p class="muted"><span class="lvl">${x.level}</span> ${x.topic} · ${x.min} minutes · AI teacher</p>
+ <div class="lesson"><div class="aiv">${videoBox(x,true)}</div>
+  <div class="card"><h3>Listen and repeat</h3>
+   <div class="row2"><button class="btn" type="button" id="playall">Listen to all</button>
+   <label class="small">Speed <select id="spd" style="width:auto;min-height:44px"><option value="0.7">Slow</option><option value="1" selected>Normal</option></select></label></div>
+   <ol class="script" id="script">${x.script.map((t,k)=>`<li data-k="${k}"><button class="fs" type="button" data-say="${k}" aria-label="Listen to line ${k+1}">▶</button><span>${t}</span></li>`).join("")}</ol>
+   <p class="small muted" id="tts"></p></div></div>
+ ${nx?`<p style="margin-top:20px"><a href="#${nx.id}">Next AI video: ${nx.title}</a></p>`:""}</div></section>`;
+}
+function liveTable(){
+ return `<table class="stack"><thead><tr><th>Day</th><th>Time</th><th>Level</th><th>Topic</th><th>Teacher</th><th></th></tr></thead><tbody>
+ ${LIVE.map(c=>`<tr><td><b>${c.day}</b></td><td>${c.time} · ${c.len} min</td><td><span class="lvl">${c.level}</span></td><td>${c.topic}</td><td>${c.teacher}</td>
+  <td>${c.link?`<a class="btn" href="${esc(c.link)}">Join class</a>`:`<a href="#join">Sign up to get the link</a>`}</td></tr>`).join("")}</tbody></table>
+ <p class="small muted">Sample timetable. Classes use Zoom or Google Meet; the join link is sent to signed up students.</p>`;
+}
+function live(){
+ return `<section><div class="wrap"><h1><span class="live">Live</span> classes</h1>
+ <p class="muted" style="max-width:40em">Small group classes of up to 8 students. Each class practises the topic of that week's lessons, so watch the videos first and come ready to speak.</p>
+ <div class="card" style="margin-top:20px">${liveTable()}</div>
+ <div class="grid" style="margin-top:24px">
+  <div class="card"><h3>Before class</h3><p class="muted">Watch the lesson video for your level and do the quiz.</p></div>
+  <div class="card"><h3>In class</h3><p class="muted">Warm up, pair practice in breakout rooms, then feedback from the teacher.</p></div>
+  <div class="card"><h3>After class</h3><p class="muted">Get a short list of your mistakes and new words by email.</p></div>
+ </div></div></section>`;
+}
+function test(){
+ return `<section><div class="wrap" style="max-width:820px"><h1>Find your level</h1><p class="muted">10 questions, about 3 minutes. Choose the best answer.</p>
+ <form id="ptest" class="card" style="max-width:none">${TEST.map((q,k)=>`<div class="q"><p>${k+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="t${k}" value="${j}" required> ${o}</label>`).join("")}</div>`).join("")}
+ <button class="btn" type="submit">See my level</button><div class="result" id="tres" aria-live="polite"></div></form></div></section>`;
+}
+function join(){
+ return `<section><div class="wrap"><h1>Join SpeakUp English</h1><p class="muted" style="max-width:40em">Sign up for free trial lessons and live class links. We will email you the timetable and your first class link.</p>
+ <form id="joinf" class="card">
+  <label class="f">Full name<input id="jname" name="name" required autocomplete="name"></label>
+  <label class="f">Email<input id="jemail" name="email" type="email" required autocomplete="email"></label>
+  <label class="f">Your level<select id="jlevel" name="level"><option>Not sure yet</option>${LEVELS.map(l=>`<option>${l.name}</option>`).join("")}</select></label>
+  <label class="f">Why do you want to learn English? (optional)<textarea id="jmsg" name="message" rows="3"></textarea></label>
+  <button class="btn" type="submit">Sign up</button><div id="jres" class="result" aria-live="polite"></div>
+ </form></div></section>`;
+}
+
+/* ======== ROUTER ======== */
+function render(){
+ const h=location.hash.slice(1)||"home";
+ let html;
+ if(h.startsWith("lesson-")) html=lesson(h.slice(7));
+ else if(h.startsWith("level-")) html=level(h.slice(6));
+ else if(h.startsWith("ai-")) html=aiVideo(h);
+ else html=({home,courses,live,test,join,ai}[h]||home)();
+ app.innerHTML=html;
+ const top=h.startsWith("lesson-")||h.startsWith("level-")?"courses":h.startsWith("ai-")?"ai":h;
+ document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+top));
+ window.scrollTo(0,0);
+}
+addEventListener("hashchange",render);
+
+/* ======== TEXT SIZE (comfortable reading) ======== */
+const SIZES=["16px","18px","20px"],fsb=document.getElementById("fsbtn");
+let fsi=0;try{fsi=+localStorage.getItem("speakup-fs")||0}catch(e){}
+const applyFs=()=>{document.documentElement.style.setProperty("--fs",SIZES[fsi]);fsb.textContent=fsi===SIZES.length-1?"A−":"A+";fsb.setAttribute("aria-label",`Text size ${fsi+1} of ${SIZES.length}`)};
+fsb.addEventListener("click",()=>{fsi=(fsi+1)%SIZES.length;try{localStorage.setItem("speakup-fs",fsi)}catch(e){}applyFs()});
+applyFs();
+
+/* ======== FORMS ======== */
+app.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const f=e.target,fd=new FormData(f);
+ if(f.id==="quiz"){
+  const x=allLessons.find(l=>"lesson-"+l.id===location.hash.slice(1));
+  let score=0;
+  x.quiz.forEach((q,k)=>{const v=+fd.get("q"+k);
+   f.querySelectorAll(`input[name=q${k}]`).forEach(inp=>{const lab=inp.parentElement;lab.classList.remove("right","wrong");
+    if(+inp.value===q[2])lab.classList.add("right");else if(inp.checked)lab.classList.add("wrong");});
+   if(v===q[2])score++;});
+  done[x.id]=Math.max(score,done[x.id]||0);save();
+  f.querySelector("#res").textContent=`You got ${score} of 3. ${score===3?"Excellent!":"Green shows the right answers. Try again any time."} Lesson marked as done.`;
+ }
+ if(f.id==="ptest"){
+  const per={a1:0,a2:0,b1:0,b2:0};let total=0;
+  TEST.forEach((q,k)=>{if(+fd.get("t"+k)===q[2]){per[q[3]]++;total++}});
+  const lv=total<=3?"a1":total<=6?"a2":total<=8?"b1":"b2";
+  const L=LEVELS.find(l=>l.id===lv);
+  f.querySelector("#tres").innerHTML=`You scored ${total} of 10. We suggest you start with <b>${L.name}</b>. <a class="btn" style="margin-top:10px" href="#level-${lv}">Start ${L.name}</a>`;
+ }
+ if(f.id==="joinf"){
+  const out=f.querySelector("#jres");
+  if(!SETTINGS.formEndpoint){out.innerHTML=`<div class="note">Sign ups are not connected yet. The site owner needs to add a form endpoint in the settings.</div>`;return;}
+  out.textContent="Sending…";
+  try{const r=await fetch(SETTINGS.formEndpoint,{method:"POST",body:fd,headers:{Accept:"application/json"}});
+   if(!r.ok)throw 0;out.textContent="Thank you! Check your email for your first class link.";f.reset();
+  }catch(err){out.textContent="Sorry, that didn't send. Please try again in a minute.";}
+ }
+});
+
+/* ======== AI VIDEOS: filters and listen-along voice ======== */
+const synth=window.speechSynthesis;
+function say(lines,start){
+ const out=document.getElementById("tts");
+ if(!synth||!window.SpeechSynthesisUtterance){if(out)out.textContent="Listening needs a browser with text to speech (Chrome, Edge or Safari).";return;}
+ synth.cancel();
+ const rate=+(document.getElementById("spd")?.value||1);
+ lines.forEach((k,j)=>{const li=document.querySelector(`#script li[data-k="${k}"]`);if(!li)return;
+  const u=new SpeechSynthesisUtterance(li.querySelector("span").textContent);u.lang="en-GB";u.rate=rate;
+  u.onstart=()=>{document.querySelectorAll("#script li").forEach(e=>e.classList.toggle("on",e===li))};
+  if(j===lines.length-1)u.onend=()=>li.classList.remove("on");
+  synth.speak(u);});
+}
+app.addEventListener("click",e=>{
+ const c=e.target.closest(".chip[data-f]");if(c){aiFilter=c.dataset.f;const y=scrollY;render();scrollTo(0,y);return;}
+ const b=e.target.closest("[data-say]");if(b){say([+b.dataset.say]);return;}
+ if(e.target.id==="playall"){say([...document.querySelectorAll("#script li")].map(l=>+l.dataset.k));}
+});
+addEventListener("hashchange",()=>synth&&synth.cancel());
+
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
