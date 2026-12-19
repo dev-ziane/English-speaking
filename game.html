@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present simple quiz game</title>
+<meta name="claude:search" content="A timed quiz game for practising the English present simple. Players read a short rules recap, then answer 12 questions on four coloured answer tiles against a countdown, earning points for speed and streaks, and finish on a leaderboard. Calm teal and warm paper colours, like a classroom quiz show.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#1d2124);--ink:light-dark(#33302b,#e4dfd6);--soft:light-dark(#68635a,#a9a397);
+--pri:light-dark(#2f7470,#4f9e98);--prid:light-dark(#24605c,#8ccfc9);--acc:#f3c969;--tint:light-dark(#e2eeeb,#23302f);
+--card:light-dark(#fffdf9,#252a2e);--line:light-dark(#e3dccf,#353b40);--ok:light-dark(#2e7d4f,#7fd0a2);--bad:light-dark(#b8584c,#e8907f);
+--t1:#2f7470;--t2:#c7793b;--t3:#5b6fb0;--t4:#8a5a9e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Lexend,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.2rem;color:var(--prid);text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo b{background:var(--acc);color:#33302b;border-radius:10px 10px 10px 2px;padding:0 8px}
+header a.back{margin-left:auto;color:var(--prid)}
+.w{max-width:980px;margin:0 auto;padding:0 18px;width:100%}
+main{flex:1;padding:28px 0 40px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.2;margin:0 0 .5em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:16px;border:0;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;background:var(--pri);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible,input:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:18px 0 24px}
+.rule{background:var(--tint);border-radius:16px;padding:16px}
+.rule b{display:block;color:var(--prid);margin-bottom:4px}
+.ex{font-size:.95rem;color:var(--soft)}
+input{font:inherit;font-size:16px;min-height:52px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:inherit;width:min(100%,320px)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-weight:500}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 16px}
+.streak{background:var(--acc);color:#33302b;border-color:var(--acc)}
+.timer{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-bottom:18px}
+.timer i{display:block;height:100%;background:var(--pri);width:100%}
+.q{text-align:center;padding:30px 20px;font-size:clamp(1.4rem,4vw,2.1rem);font-weight:700;line-height:1.3}
+.q small{display:block;font-size:1rem;font-weight:500;color:var(--soft);margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 18px;border-radius:18px;border:0;color:#fff;font:inherit;font-size:1.25rem;font-weight:700;text-align:left;cursor:pointer}
+.tile svg{flex:none;width:34px;height:34px}
+.tile:nth-child(1){background:var(--t1)}.tile:nth-child(2){background:var(--t2)}.tile:nth-child(3){background:var(--t3)}.tile:nth-child(4){background:var(--t4)}
+.tile.dim{opacity:.35}
+.tile.right{box-shadow:0 0 0 5px var(--ok)}
+.tile.wrong{box-shadow:0 0 0 5px var(--bad)}
+.fb{margin-top:18px;border-radius:18px;padding:18px 20px;font-weight:500}
+.fb.ok{background:light-dark(#dff1e6,#1f3a2b)}.fb.no{background:light-dark(#f6e1dd,#3e2622)}
+.fb b{font-size:1.2rem}
+.big{font-size:clamp(3rem,10vw,5rem);font-weight:700;color:var(--prid);line-height:1}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:.9rem;color:var(--soft);font-weight:500}
+tr.me td{background:var(--tint);font-weight:700}
+.review li{margin:6px 0}
+@media(prefers-reduced-motion:no-preference){.tile{transition:transform .12s,opacity .2s}.tile:hover{transform:translateY(-3px)}.pop{animation:pop .35s}@keyframes pop{from{transform:scale(.92);opacity:.3}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="index.html#home"><b>Hi!</b> SpeakUp English</a><a class="back" href="index.html#lesson-a1-3">Present simple lesson</a></div></header>
+<main><div class="w" id="app"><p>Loading the game…</p></div></main>
+<script>
+{
+const SECS=20, BASE=500, SPEED=500, STREAK=100;
+const SHAPES=[
+ '<svg viewBox="0 0 34 34"><polygon points="17,3 32,30 2,30" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 34 34"><polygon points="17,2 32,17 17,32 2,17" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 34 34"><rect x="4" y="4" width="26" height="26" rx="4" fill="#fff"/></svg>'];
+// [prompt, question, options, correct index, why]
+const QS=[
+ ["Choose the right verb","She ___ coffee every morning.",["drink","drinks","drinking","is drink"],1,"He, she, it: add -s. She drinks."],
+ ["Choose the right verb","I ___ in Casablanca.",["lives","living","live","am live"],2,"I, you, we, they: no -s. I live."],
+ ["Spelling","He ___ TV after dinner.",["watchs","watches","watchies","watch"],1,"Verbs ending in -ch, -sh, -s, -x, -o add -es: watches."],
+ ["Spelling","My sister ___ English at university.",["studys","studyes","studies","study"],2,"Consonant + y: change y to -ies. study → studies."],
+ ["Negative","They ___ like spicy food.",["don't","doesn't","not","isn't"],0,"I, you, we, they: don't + verb."],
+ ["Negative","Ali ___ work on Sundays.",["don't","doesn't","isn't","not"],1,"He, she, it: doesn't + verb (no -s on the verb)."],
+ ["Find the mistake","Which sentence is correct?",["She doesn't plays tennis.","She don't play tennis.","She doesn't play tennis.","She not play tennis."],2,"After doesn't, the verb has no -s: doesn't play."],
+ ["Question","___ you speak French?",["Does","Do","Are","Is"],1,"Questions with I, you, we, they start with Do."],
+ ["Question","___ your brother live near here?",["Do","Is","Does","Has"],2,"Questions with he, she, it start with Does."],
+ ["Word order","Choose the correct order.",["I always am late.","Always I am late.","I am always late.","I am late always."],2,"Frequency words go after be: I am always late."],
+ ["Word order","Choose the correct order.",["She goes usually by bus.","She usually goes by bus.","Usually she go by bus.","She usually go by bus."],1,"Frequency words go before other verbs: usually goes."],
+ ["Short answer","Does Sara like music? Yes, she ___.",["likes","do","is","does"],3,"Short answers repeat the helper: Yes, she does."]
+];
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let board=[];try{board=JSON.parse(localStorage.getItem("speakup-ps-board")||"[]")}catch(e){}
+let S={name:"",i:0,score:0,streak:0,best:0,right:0,order:[],missed:[]},timer=null,t0=0,locked=false;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function intro(){
+ app.innerHTML=`<h1>Present simple quiz game</h1>
+ <p class="ex">12 questions · ${SECS} seconds each · faster answers score more points</p>
+ <h2 style="margin-top:22px">Quick rules recap</h2>
+ <div class="rules">
+  <div class="rule"><b>Use it for habits and facts</b>I work every day. Water boils at 100°C.</div>
+  <div class="rule"><b>He / she / it + -s</b>She works. He watches. It studies.</div>
+  <div class="rule"><b>Negatives</b>I don't work. She doesn't work.</div>
+  <div class="rule"><b>Questions</b>Do you work? Does he work?</div>
+ </div>
+ <div class="card"><label for="pname" style="font-weight:500;display:block;margin-bottom:8px">Your name for the leaderboard</label>
+  <div class="row"><input id="pname" maxlength="20" autocomplete="nickname" placeholder="e.g. Yasmine"><button class="btn" id="go">Start game</button></div></div>
+ ${board.length?`<h2 style="margin-top:28px">Leaderboard</h2>${table()}`:""}`;
+ const n=document.getElementById("pname");n.value=S.name;n.focus();
+ n.addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+ document.getElementById("go").onclick=start;
+}
+function start(){
+ S={name:(document.getElementById("pname").value.trim()||"Player").slice(0,20),i:0,score:0,streak:0,best:0,right:0,order:shuffle(QS.map((_,k)=>k)),missed:[]};
+ question();
+}
+function question(){
+ locked=false;
+ const q=QS[S.order[S.i]];
+ app.innerHTML=`<div class="hud"><span class="pill">Question ${S.i+1} of ${QS.length}</span>
+  ${S.streak>=2?`<span class="pill streak">${S.streak} in a row!</span>`:""}
+  <span class="pill">Score <b id="sc">${S.score}</b></span></div>
+ <div class="timer"><i id="bar"></i></div>
+ <div class="card pop"><div class="q"><small>${q[0]}</small>${esc(q[1])}</div></div>
+ <div class="tiles">${q[2].map((o,k)=>`<button class="tile" data-k="${k}" aria-label="Answer ${k+1}: ${esc(o)}">${SHAPES[k]}<span>${esc(o)}</span></button>`).join("")}</div>
+ <div id="fb"></div>
+ <p class="ex" style="margin-top:14px">Tip: press keys 1 to 4 to answer.</p>`;
+ app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+ t0=performance.now();
+ const bar=document.getElementById("bar");
+ clearInterval(timer);
+ timer=setInterval(()=>{const left=1-(performance.now()-t0)/(SECS*1000);bar.style.width=Math.max(0,left*100)+"%";if(left<=0)answer(-1)},100);
+}
+function answer(k){
+ if(locked)return;locked=true;clearInterval(timer);
+ const q=QS[S.order[S.i]],ok=k===q[3];
+ const used=Math.min(1,(performance.now()-t0)/(SECS*1000));
+ let pts=0;
+ if(ok){S.streak++;S.right++;S.best=Math.max(S.best,S.streak);pts=BASE+Math.round(SPEED*(1-used))+(S.streak>=2?STREAK*(S.streak-1):0);S.score+=pts}
+ else{S.streak=0;S.missed.push(S.order[S.i])}
+ app.querySelectorAll(".tile").forEach((b,j)=>{b.disabled=true;if(j===q[3])b.classList.add("right");else if(j===k)b.classList.add("wrong");else b.classList.add("dim")});
+ document.getElementById("sc").textContent=S.score;
+ const last=S.i===QS.length-1;
+ document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"no"} pop"><b>${ok?`Correct! +${pts} points`:k<0?"Time's up!":"Not quite."}</b><br>${esc(q[4])}
+  <div style="margin-top:14px"><button class="btn" id="next">${last?"See my results":"Next question"}</button></div></div>`;
+ const nb=document.getElementById("next");nb.focus();nb.onclick=()=>{if(last)finish();else{S.i++;question()}};
+}
+function finish(){
+ board.push({n:S.name,s:S.score,r:S.right,d:new Date().toLocaleDateString()});
+ board.sort((a,b)=>b.s-a.s);board=board.slice(0,10);
+ try{localStorage.setItem("speakup-ps-board",JSON.stringify(board))}catch(e){}
+ const pct=S.right/QS.length,msg=pct===1?"Perfect! You are a present simple star.":pct>=.75?"Great work! Just a few to review.":pct>=.5?"Good start. Review the rules below and play again.":"Keep practising. Watch the lesson again, then try once more.";
+ app.innerHTML=`<div class="card pop" style="text-align:center"><p class="ex">Well played, ${esc(S.name)}</p><div class="big">${S.score}</div><p>points · ${S.right} of ${QS.length} correct · best streak ${S.best}</p><h2>${msg}</h2>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="again">Play again</button><a class="btn ghost" href="index.html#lesson-a1-3">Back to the lesson</a></div></div>
+ ${S.missed.length?`<div class="card" style="margin-top:18px"><h2>Review these</h2><ul class="review">${S.missed.map(m=>`<li><b>${esc(QS[m][1])}</b> → ${esc(QS[m][2][QS[m][3]])}. <span class="ex">${esc(QS[m][4])}</span></li>`).join("")}</ul></div>`:""}
+ <h2 style="margin-top:24px">Leaderboard</h2>${table(S)}`;
+ document.getElementById("again").onclick=intro;
+}
+function table(me){
+ return `<div class="card" style="padding:8px 18px"><table><thead><tr><th>#</th><th>Name</th><th>Points</th><th>Correct</th></tr></thead><tbody>${board.map((b,k)=>`<tr class="${me&&b.n===me.name&&b.s===me.score?"me":""}"><td>${k+1}</td><td>${esc(b.n)}</td><td>${b.s}</td><td>${b.r}/${QS.length}</td></tr>`).join("")}</tbody></table></div>
+ <p class="ex">Scores are saved on this device.</p>`;
+}
+addEventListener("keydown",e=>{if(locked||!/^[1-4]$/.test(e.key)||!document.querySelector(".tile"))return;answer(+e.key-1)});
+intro();
+}
+</script>
+</body>
+</html>

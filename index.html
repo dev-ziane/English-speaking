@@ -107,6 +107,7 @@ footer a{color:var(--acc)}
     <a href="#courses">Courses</a>
     <a href="#ai">AI videos</a>
     <a href="#live">Live classes</a>
+    <a href="game.html">Quiz game</a>
     <a href="#test">Level test</a>
     <a href="#join">Join</a>
   </nav>
@@ -144,7 +145,7 @@ const LEVELS = [
    quiz:[["How do you write 15?",["fiveteen","fifteen","fifty"],1],
          ["What is \"forty\"?",["14","40","4"],1],
          ["How do you write 72?",["seventy-two","seven-two","seventeen-two"],0]]},
-  {id:"a1-3",title:"My day: present simple",min:9,video:"",
+  {id:"a1-3",title:"My day: present simple",min:9,video:"",game:"game.html",
    notes:"Use the present simple for routines: <b>I get up at 7.</b> With he / she / it add <b>-s</b>: <b>She works in a bank.</b> Questions use <b>do / does</b>: <b>Do you drink coffee?</b>",
    vocab:[["get up","leave your bed"],["have breakfast","eat in the morning"],["go to work","travel to your job"],["go to bed","sleep at night"]],
    quiz:[["Complete: \"He ___ to work by bus.\"",["go","goes","going"],1],
@@ -317,6 +318,7 @@ function lesson(id){
    <div class="card" style="margin-top:20px"><h3>Lesson notes</h3><p>${x.notes}</p></div></div>
    <div><div class="card"><h3>Key words</h3><ul class="vocab">${x.vocab.map(v=>`<li><b>${v[0]}</b><br><span class="small muted">${v[1]}</span></li>`).join("")}</ul></div></div>
   </div>
+  ${x.game?`<div class="cont"><div><b>Play the present simple quiz game</b><br><span class="small muted">12 timed questions, points for speed, and a leaderboard</span></div><a class="btn" href="${x.game}">Play now</a></div>`:""}
   <div class="card" style="margin-top:20px;max-width:760px"><h2>Quick quiz</h2>
    <form id="quiz">${x.quiz.map((q,k)=>`<div class="q"><p>${k+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${k}" value="${j}" required> ${o}</label>`).join("")}</div>`).join("")}
    <button class="btn" type="submit">Check answers</button><div class="result" id="res" aria-live="polite"></div></form>
